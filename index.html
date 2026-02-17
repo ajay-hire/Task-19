@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Star Rating - White Theme</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #e8f0ff 0%, #f5f9ff 100%);
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .rating-container {
+            background: #ffffff;
+            backdrop-filter: blur(10px);
+            padding: 60px 80px;
+            border-radius: 30px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .rating-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .rating-container h1 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 2.5em;
+            font-weight: 700;
+            letter-spacing: -1px;
+            animation: fadeInDown 0.6s ease;
+        }
+
+        .rating-container p {
+            color: #7f8c8d;
+            margin-bottom: 40px;
+            font-size: 1.2em;
+            font-weight: 400;
+            animation: fadeInDown 0.6s ease 0.1s backwards;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .star-rating {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: center;
+            gap: 15px;
+            font-size: 3.5em;
+            margin-bottom: 30px;
+            animation: fadeInUp 0.6s ease 0.2s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Hide the radio inputs */
+        .star-rating input[type="radio"] {
+            display: none;
+        }
+
+        /* Style the labels (stars) */
+        .star-rating label {
+            cursor: pointer;
+            color: #e0e0e0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Glow effect behind stars */
+        .star-rating label::before {
+            content: '★';
+            position: absolute;
+            top: 0;
+            left: 0;
+            color: #ffd700;
+            opacity: 0;
+            transform: scale(1.3);
+            filter: blur(8px);
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+
+        /* Enhanced hover effect with scale and rotation */
+        .star-rating label:hover {
+            transform: scale(1.15);
+            color: #ffd700;
+            filter: drop-shadow(0 4px 12px rgba(255, 215, 0, 0.4));
+        }
+
+        .star-rating label:hover {
+            transform: scale(1.25) rotate(20deg);
+            color: #ffd700;
+            filter: drop-shadow(0 4px 12px rgba(255, 215, 0, 0.4));
+        }
+
+        .star-rating label:hover::before {
+            opacity: 0.6;
+        }
+
+        /* Hover effect for previous stars */
+        .star-rating label:hover~label {
+            color: #ffd700;
+            filter: drop-shadow(0 4px 12px rgba(255, 215, 0, 0.4));
+            transform: scale(1.1) rotate(5deg);
+        }
+
+
+        /* Checked state with gradient effect */
+        .star-rating input[type="radio"]:checked~label {
+            color: #ffa500;
+            filter: drop-shadow(0 4px 16px rgba(255, 165, 0, 0.6));
+            animation: starPulse 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .star-rating input[type="radio"]:checked~label::before {
+            opacity: 0.8;
+            animation: glowPulse 1.5s ease infinite;
+        }
+
+        @keyframes starPulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes glowPulse {
+
+            0%,
+            100% {
+                opacity: 0.5;
+                transform: scale(1.3);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.5);
+            }
+        }
+
+        /* Rating result with animation */
+        .rating-result {
+            font-size: 1.3em;
+            color: #34495e;
+            min-height: 35px;
+            margin-top: 25px;
+            font-weight: 600;
+            animation: fadeIn 0.6s ease 0.3s backwards;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 50px;
+            box-shadow:
+                0 4px 12px rgba(0, 0, 0, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            transition: all 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Icon animations on hover */
+        .icon-container {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            animation: fadeIn 0.6s ease 0.4s backwards;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.4s ease;
+        }
+
+        /* Show emojis when any star is checked */
+        .rating-container:has(input[type="radio"]:checked) .icon-container {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .emoji {
+            font-size: 2em;
+            opacity: 0.3;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: default;
+            filter: grayscale(100%);
+        }
+
+        /* Highlight the corresponding emoji based on rating */
+        .rating-container:has(#star1:checked) .emoji:nth-child(1) {
+            opacity: 1;
+            filter: grayscale(0%);
+            transform: scale(1.4);
+            animation: emojiPop 0.5s ease;
+        }
+
+        .rating-container:has(#star2:checked) .emoji:nth-child(2) {
+            opacity: 1;
+            filter: grayscale(0%);
+            transform: scale(1.4);
+            animation: emojiPop 0.5s ease;
+        }
+
+        .rating-container:has(#star3:checked) .emoji:nth-child(3) {
+            opacity: 1;
+            filter: grayscale(0%);
+            transform: scale(1.4);
+            animation: emojiPop 0.5s ease;
+        }
+
+        .rating-container:has(#star4:checked) .emoji:nth-child(4) {
+            opacity: 1;
+            filter: grayscale(0%);
+            transform: scale(1.4);
+            animation: emojiPop 0.5s ease;
+        }
+
+        .rating-container:has(#star5:checked) .emoji:nth-child(5) {
+            opacity: 1;
+            filter: grayscale(0%);
+            transform: scale(1.4);
+            animation: emojiPop 0.5s ease;
+        }
+
+        @keyframes emojiPop {
+            0% {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+
+            50% {
+                transform: scale(1.6);
+            }
+
+            100% {
+                transform: scale(1.4);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .rating-container {
+                padding: 40px 50px;
+            }
+
+            .rating-container h1 {
+                font-size: 2em;
+            }
+
+            .star-rating {
+                font-size: 3em;
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .rating-container {
+                padding: 30px 35px;
+            }
+
+            .rating-container h1 {
+                font-size: 1.6em;
+            }
+
+            .rating-container p {
+                font-size: 1em;
+            }
+
+            .star-rating {
+                font-size: 2.5em;
+                gap: 8px;
+            }
+
+            .emoji {
+                font-size: 1.5em;
+            }
+        }
+
+        /* Keep content above shimmer effect */
+        .rating-container>* {
+            position: relative;
+            z-index: 1;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="rating-container">
+        <h1>✨ Rate Your Experience</h1>
+        <p>Share your feedback with us</p>
+
+        <div class="star-rating">
+            <!-- Stars are in reverse order for the CSS selector to work -->
+            <input type="radio" id="star5" name="rating" value="5">
+            <label for="star5" title="Excellent - 5 stars">★</label>
+
+            <input type="radio" id="star4" name="rating" value="4">
+            <label for="star4" title="Great - 4 stars">★</label>
+
+            <input type="radio" id="star3" name="rating" value="3">
+            <label for="star3" title="Good - 3 stars">★</label>
+
+            <input type="radio" id="star2" name="rating" value="2">
+            <label for="star2" title="Fair - 2 stars">★</label>
+
+            <input type="radio" id="star1" name="rating" value="1">
+            <label for="star1" title="Poor - 1 star">★</label>
+        </div>
+
+        <div class="icon-container">
+            <span class="emoji">😢</span>
+            <span class="emoji">😕</span>
+            <span class="emoji">😐</span>
+            <span class="emoji">😊</span>
+            <span class="emoji">🤩</span>
+        </div>
+
+        <div class="rating-result">
+            ✨ Click a star to rate!
+        </div>
+    </div>
+</body>
+
+</html>
